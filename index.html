@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika 1 — Študijný Sprievodca</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2535;
+    --border: #2a3347;
+    --text: #e2e8f0;
+    --muted: #8892a4;
+    --accent: #4f9cf9;
+    --accent2: #7c6af7;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --card: #1a2235;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Georgia', serif; display: flex; height: 100vh; overflow: hidden; font-size: 15px; }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 280px; min-width: 280px; background: var(--bg2); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  #sidebar-header { padding: 20px 16px 12px; border-bottom: 1px solid var(--border); }
+  #sidebar-header h1 { font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
+  #sidebar-header p { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: sans-serif; }
+  #progress-bar { margin-top: 10px; background: var(--bg3); border-radius: 4px; height: 5px; }
+  #progress-fill { height: 5px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s; }
+  #progress-text { font-size: 10px; color: var(--muted); margin-top: 4px; font-family: sans-serif; }
+  #search-wrap { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  #search { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; color: var(--text); font-size: 13px; font-family: sans-serif; outline: none; }
+  #search:focus { border-color: var(--accent); }
+  #nav { overflow-y: auto; flex: 1; padding: 8px 0; }
+  .nav-group { margin-bottom: 4px; }
+  .nav-group-label { padding: 6px 16px 4px; font-size: 10px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; font-family: sans-serif; font-weight: 700; }
+  .nav-item {
+    padding: 8px 16px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-family: sans-serif; border-left: 3px solid transparent;
+    transition: background .15s, border-color .15s; color: var(--muted); border-radius: 0 4px 4px 0; margin-right: 8px;
+  }
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active { background: rgba(79,156,249,.12); border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .nav-item.done { color: var(--green); }
+  .nav-item.done.active { color: var(--accent); }
+  .nav-num { font-size: 10px; background: var(--bg3); border-radius: 3px; padding: 1px 5px; min-width: 22px; text-align: center; }
+
+  /* MAIN */
+  #main { flex: 1; overflow-y: auto; background: var(--bg); }
+  #content { max-width: 820px; margin: 0 auto; padding: 32px 40px 80px; }
+  .topic-header { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .topic-badge { display: inline-block; font-size: 11px; font-family: sans-serif; color: var(--accent); background: rgba(79,156,249,.12); border: 1px solid rgba(79,156,249,.25); border-radius: 4px; padding: 3px 10px; margin-bottom: 10px; letter-spacing: .5px; }
+  .topic-header h2 { font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .topic-header .subtitle { color: var(--muted); font-size: 14px; font-family: sans-serif; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); font-family: sans-serif; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* TEXT */
+  p { line-height: 1.75; color: #c8d3e0; margin-bottom: 10px; }
+  strong { color: var(--text); font-weight: 700; }
+  em { color: var(--amber); font-style: normal; font-weight: 600; }
+
+  /* DEFINITION BOX */
+  .def { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+  .def-label { font-size: 10px; font-family: sans-serif; font-weight: 700; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .def p { margin: 0; }
+
+  /* THEOREM BOX */
+  .thm { background: rgba(124,106,247,.07); border: 1px solid rgba(124,106,247,.25); border-left: 3px solid var(--accent2); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+  .thm-label { font-size: 10px; font-family: sans-serif; font-weight: 700; color: var(--accent2); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* FORMULA BOX */
+  .formula { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin: 14px 0; text-align: center; overflow-x: auto; }
+  .formula .katex { font-size: 1.2em; }
+
+  /* EXAMPLE BOX */
+  .example { background: rgba(52,211,153,.06); border: 1px solid rgba(52,211,153,.2); border-radius: 8px; padding: 16px 18px; margin: 14px 0; }
+  .example-label { font-size: 10px; font-family: sans-serif; font-weight: 700; color: var(--green); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .example p { margin-bottom: 8px; }
+  .example p:last-child { margin-bottom: 0; }
+
+  /* WARNING */
+  .warn { background: rgba(251,191,36,.07); border: 1px solid rgba(251,191,36,.2); border-left: 3px solid var(--amber); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 12px 0; }
+  .warn p { color: #d4b370; margin: 0; }
+  .warn-label { font-size: 10px; font-family: sans-serif; font-weight: 700; color: var(--amber); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+
+  /* STEP LIST */
+  .steps { counter-reset: step; margin: 10px 0; }
+  .step { counter-increment: step; display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+  .step::before { content: counter(step); min-width: 24px; height: 24px; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-family: sans-serif; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .step p { margin: 0; }
+
+  /* FORMULA TABLE */
+  .ftable { width: 100%; border-collapse: collapse; margin: 12px 0; font-family: sans-serif; font-size: 13px; }
+  .ftable th { background: var(--bg3); color: var(--muted); font-size: 11px; letter-spacing: .5px; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .ftable td { padding: 9px 12px; border-bottom: 1px solid rgba(42,51,71,.5); vertical-align: middle; }
+  .ftable td:first-child { color: var(--accent); font-family: 'Georgia', serif; }
+  .ftable tr:hover td { background: rgba(255,255,255,.02); }
+  .katex-inline { display: inline; }
+
+  /* MARK DONE */
+  .mark-done-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 6px;
+    font-size: 13px; font-family: sans-serif; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border);
+    background: transparent; color: var(--muted); transition: all .2s; margin-top: 8px;
+  }
+  .mark-done-btn:hover { border-color: var(--green); color: var(--green); }
+  .mark-done-btn.done { background: rgba(52,211,153,.12); border-color: var(--green); color: var(--green); }
+
+  /* WELCOME */
+  #welcome { text-align: center; padding: 80px 40px; }
+  #welcome h2 { font-size: 30px; color: var(--text); margin-bottom: 12px; }
+  #welcome p { color: var(--muted); font-size: 15px; font-family: sans-serif; max-width: 400px; margin: 0 auto 8px; }
+  #welcome .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 400px; margin: 32px auto 0; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+  .stat-num { font-size: 24px; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--muted); font-family: sans-serif; margin-top: 4px; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* INLINE MATH FIX */
+  .katex { font-size: 1em; }
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>📐 Matematika 1</h1>
+    <p>Diferenciálny + Integrálny počet</p>
+    <div id="progress-bar"><div id="progress-fill" style="width:0%"></div></div>
+    <div id="progress-text">0 / 20 tém hotových</div>
+  </div>
+  <div id="search-wrap">
+    <input id="search" type="text" placeholder="🔍  Hľadaj tému..." oninput="filterNav(this.value)">
+  </div>
+  <div id="nav"></div>
+</div>
+
+<div id="main">
+  <div id="content">
+    <div id="welcome">
+      <h2>Vitaj, Janesi 👋</h2>
+      <p>Vyber tému z bočného panela. Všetko je vysvetlené po slovensky s príkladmi priamo z prednášok.</p>
+      <p style="margin-top:8px;">Cieľ: <strong style="color:var(--amber)">43 / 70 bodov</strong> = 61 %</p>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-num">20</div><div class="stat-label">Tém</div></div>
+        <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Celky</div></div>
+        <div class="stat-box"><div class="stat-num" id="done-count">0</div><div class="stat-label">Hotovo</div></div>
+      </div>
+    </div>
+    <div id="topic-content" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+const topics = [
+  {
+    id: 1, group: "Diferenciálny počet", prednaska: "1–3",
+    title: "Reálna funkcia & Limita",
+    content: `
+      <div class="topic-badge">Prednáška 1 – 3</div>
+      <h2>Reálna funkcia a Limita funkcie</h2>
+      <div class="subtitle">Základ celého predmetu</div>
+
+      <div class="section">
+        <div class="section-title">Reálna funkcia</div>
+        <div class="def">
+          <div class="def-label">Definícia</div>
+          <p>Nech A ⊂ ℝ, B ⊂ ℝ. <strong>Reálna funkcia f</strong> je zobrazenie, ktoré každému x ∈ A priradí jediné y ∈ B.</p>
+        </div>
+        <p>Jednoducho: funkcia je <em>pravidlo</em>, ktoré každému vstupu x priradí práve jeden výstup y = f(x).</p>
+        <p><strong>Definičný obor</strong> D(f) = množina prípustných hodnôt x (kde funkcia je definovaná).<br>
+        <strong>Obor hodnôt</strong> H(f) = množina všetkých hodnôt y, ktoré funkcia nadobúda.</p>
+        <div class="example">
+          <div class="example-label">Príklad — definičný obor</div>
+          <p><strong>f(x) = √(x−2)</strong> → pod odmocninou musí byť x − 2 ≥ 0, teda D(f) = [2, +∞)</p>
+          <p><strong>f(x) = 1/(x²−1)</strong> → menovateľ ≠ 0, teda x ≠ ±1, D(f) = ℝ ∖ {−1, 1}</p>
+          <p><strong>f(x) = ln(x)</strong> → D(f) = (0, +∞)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Limita funkcie</div>
+        <p>Limita hovorí: <em>čo sa deje s hodnotami f(x), keď sa x blíži k bodu x₀?</em></p>
+        <div class="def">
+          <div class="def-label">Definícia</div>
+          <p>Hovoríme, že <strong>limita funkcie f v bode x₀ je L</strong>, ak hodnoty f(x) sa blížia k L, keď x → x₀ (ale x ≠ x₀).<br>Píšeme: <strong>lim(x→x₀) f(x) = L</strong></p>
+        </div>
+        <div class="thm">
+          <div class="thm-label">Dôležité pravidlá pre limity</div>
+          <p>Nech existujú lim f(x) = A a lim g(x) = B. Potom:</p>
+          <p>• lim [f(x) ± g(x)] = A ± B</p>
+          <p>• lim [f(x) · g(x)] = A · B</p>
+          <p>• lim [f(x)/g(x)] = A/B, ak B ≠ 0</p>
+        </div>
+        <div class="thm">
+          <div class="thm-label">Veta o dvoch policajtoch</div>
+          <p>Ak f(x) ≤ g(x) ≤ h(x) a lim f(x) = lim h(x) = L, potom aj lim g(x) = L.</p>
+        </div>
+        <div class="warn">
+          <div class="warn-label">Neurčité výrazy</div>
+          <p>Tieto výrazy nemajú priamu hodnotu a treba ich upraviť: <strong>0/0, ∞/∞, 0·∞, ∞−∞, 0⁰, ∞⁰, 1^∞</strong></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklady výpočtu limít</div>
+          <p><strong>Jednoduchá substitúcia:</strong> lim(x→2) (x² + 1) = 4 + 1 = 5</p>
+          <p><strong>Neurčitý výraz 0/0 — rozklad:</strong><br>
+          lim(x→1) (x²−1)/(x−1) = lim(x→1) (x+1)(x−1)/(x−1) = lim(x→1) (x+1) = 2</p>
+          <p><strong>Limita v nekonečne:</strong><br>
+          lim(x→∞) (3x²+2)/(x²−5) = lim(x→∞) (3+2/x²)/(1−5/x²) = 3/1 = 3<br>
+          <em>Triky: vydeli čitateľa aj menovateľa najvyššou mocninou x</em></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 2, group: "Diferenciálny počet", prednaska: "4",
+    title: "Spojitosť funkcie",
+    content: `
+      <div class="topic-badge">Prednáška 4</div>
+      <h2>Spojitosť funkcie</h2>
+      <div class="subtitle">Kedy je funkcia „neprerušená čiara"?</div>
+
+      <div class="section">
+        <div class="section-title">Definícia spojitosti</div>
+        <div class="def">
+          <div class="def-label">Definícia</div>
+          <p>Funkcia f je <strong>spojitá v bode x₀</strong>, ak existuje vlastná limita a rovná sa funkčnej hodnote:</p>
+          <p style="text-align:center; margin-top:8px; font-size:16px;"><strong>lim(x→x₀) f(x) = f(x₀)</strong></p>
+        </div>
+        <p>Toto znamená tri veci naraz: <strong>1)</strong> limita existuje, <strong>2)</strong> f(x₀) je definovaná, <strong>3)</strong> sú si rovné.</p>
+        <div class="def">
+          <div class="def-label">Spojitosť na intervale</div>
+          <p>Funkcia f je <strong>spojitá na intervale I</strong>, ak je spojitá v každom bode x₀ ∈ I.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Základné spojité funkcie</div>
+        <p>Tieto funkcie sú spojité všade tam, kde sú definované:</p>
+        <p>• <strong>Polynómy</strong> — spojité na celom ℝ</p>
+        <p>• <strong>Racionálne funkcie</strong> p(x)/q(x) — spojité všade okrem núl q(x)</p>
+        <p>• <strong>sin x, cos x</strong> — spojité na ℝ</p>
+        <p>• <strong>eˣ</strong> — spojitá na ℝ</p>
+        <p>• <strong>ln x</strong> — spojitá na (0, +∞)</p>
+        <p>• <strong>√x</strong> — spojitá na [0, +∞)</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Typy nespojitostí</div>
+        <div class="example">
+          <div class="example-label">Príklady</div>
+          <p><strong>Odstrániteľná nespojitosť:</strong> f(x) = (x²−1)/(x−1) v bode x=1<br>
+          Limita existuje (= 2), ale f(1) nie je definovaná. Stačí definovať f(1)=2.</p>
+          <p><strong>Skoková nespojitosť:</strong> sgn(x) v bode x=0<br>
+          Ľavostranná limita = −1, pravostranná = +1. Sú rôzne.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 3, group: "Diferenciálny počet", prednaska: "5",
+    title: "Derivácia funkcie",
+    content: `
+      <div class="topic-badge">Prednáška 5</div>
+      <h2>Derivácia funkcie</h2>
+      <div class="subtitle">Rýchlosť zmeny — základ diferenciálneho počtu</div>
+
+      <div class="section">
+        <div class="section-title">Definícia derivácie</div>
+        <div class="def">
+          <div class="def-label">Definícia</div>
+          <p><strong>Derivácia funkcie f v bode x₀</strong> je limita:</p>
+          <p style="text-align:center; margin:10px 0; font-size:16px;"><strong>f′(x₀) = lim(x→x₀) [f(x) − f(x₀)] / (x − x₀)</strong></p>
+          <p>alebo ekvivalentne (h = x − x₀):</p>
+          <p style="text-align:center; margin:10px 0; font-size:16px;"><strong>f′(x₀) = lim(h→0) [f(x₀+h) − f(x₀)] / h</strong></p>
+        </div>
+        <p><strong>Geometrický zmysel:</strong> derivácia je <em>smernica dotyčnice</em> ku grafu funkcie v bode x₀.</p>
+        <p><strong>Fyzikálny zmysel:</strong> derivácia polohy podľa času = okamžitá rýchlosť.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tabuľka základných derivácií</div>
+        <table class="ftable">
+          <tr><th>Funkcia f(x)</th><th>Derivácia f′(x)</th></tr>
+          <tr><td>c (konštanta)</td><td>0</td></tr>
+          <tr><td>xⁿ</td><td>n · xⁿ⁻¹</td></tr>
+          <tr><td>√x = x^(1/2)</td><td>1 / (2√x)</td></tr>
+          <tr><td>1/x = x⁻¹</td><td>−1/x²</td></tr>
+          <tr><td>eˣ</td><td>eˣ</td></tr>
+          <tr><td>aˣ</td><td>aˣ · ln(a)</td></tr>
+          <tr><td>ln(x)</td><td>1/x</td></tr>
+          <tr><td>log_a(x)</td><td>1 / (x · ln a)</td></tr>
+          <tr><td>sin(x)</td><td>cos(x)</td></tr>
+          <tr><td>cos(x)</td><td>−sin(x)</td></tr>
+          <tr><td>tan(x)</td><td>1/cos²(x)</td></tr>
+          <tr><td>arcsin(x)</td><td>1/√(1−x²)</td></tr>
+          <tr><td>arccos(x)</td><td>−1/√(1−x²)</td></tr>
+          <tr><td>arctan(x)</td><td>1/(1+x²)</td></tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Pravidlá derivovania</div>
+        <div class="thm">
+          <div class="thm-label">Základné pravidlá</div>
+          <p>• <strong>Súčet/rozdiel:</strong> (f ± g)′ = f′ ± g′</p>
+          <p>• <strong>Konštantný násobok:</strong> (c·f)′ = c·f′</p>
+          <p>• <strong>Súčin:</strong> (f·g)′ = f′·g + f·g′</p>
+          <p>• <strong>Podiel:</strong> (f/g)′ = (f′·g − f·g′) / g²</p>
+          <p>• <strong>Zložená funkcia:</strong> (f(g(x)))′ = f′(g(x)) · g′(x)  <em>(reťazové pravidlo)</em></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklady derivovania</div>
+          <p><strong>Súčin:</strong> (x²·eˣ)′ = 2x·eˣ + x²·eˣ = eˣ(2x + x²)</p>
+          <p><strong>Podiel:</strong> (sin x / x)′ = (cos x · x − sin x · 1) / x² = (x·cos x − sin x) / x²</p>
+          <p><strong>Zložená funkcia:</strong><br>
+          (sin(x²))′ = cos(x²) · 2x<br>
+          (e^(3x+1))′ = e^(3x+1) · 3<br>
+          (ln(x²+1))′ = 1/(x²+1) · 2x = 2x/(x²+1)<br>
+          (√(x³−5))′ = 1/(2√(x³−5)) · 3x² = 3x²/(2√(x³−5))</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 4, group: "Diferenciálny počet", prednaska: "6",
+    title: "Derivácia inverznej funkcie",
+    content: `
+      <div class="topic-badge">Prednáška 6</div>
+      <h2>Derivácia inverznej funkcie</h2>
+      <div class="subtitle">Ako derivovať arcsin, arccos, arctan, atď.</div>
+
+      <div class="section">
+        <div class="section-title">Veta o derivácii inverznej funkcie</div>
+        <div class="thm">
+          <div class="thm-label">Veta</div>
+          <p>Nech f je bijektívna a diferencovateľná funkcia s f′(x₀) ≠ 0.<br>
+          Ak y₀ = f(x₀), potom inverzná funkcia g = f⁻¹ má deriváciu:</p>
+          <p style="text-align:center; margin:10px 0; font-size:16px;"><strong>(f⁻¹)′(y₀) = 1 / f′(x₀)</strong></p>
+        </div>
+        <p>Jednoducho: derivácia inverznej funkcie = <em>prevrátená hodnota</em> derivácie pôvodnej funkcie.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Derivácie cyklometrických funkcií</div>
+        <div class="example">
+          <div class="example-label">Odvodenie arcsin′</div>
+          <p>Nech y = arcsin(x), teda sin(y) = x. Derivujeme obe strany podľa x (implicitne):</p>
+          <p>cos(y) · y′ = 1 → y′ = 1/cos(y)</p>
+          <p>Keďže cos(y) = √(1 − sin²y) = √(1 − x²), dostaneme:</p>
+          <p style="text-align:center;"><strong>(arcsin x)′ = 1/√(1−x²)</strong></p>
+        </div>
+        <table class="ftable">
+          <tr><th>Funkcia</th><th>Derivácia</th><th>Definičný obor</th></tr>
+          <tr><td>arcsin(x)</td><td>1/√(1−x²)</td><td>(−1, 1)</td></tr>
+          <tr><td>arccos(x)</td><td>−1/√(1−x²)</td><td>(−1, 1)</td></tr>
+          <tr><td>arctan(x)</td><td>1/(1+x²)</td><td>ℝ</td></tr>
+          <tr><td>arccot(x)</td><td>−1/(1+x²)</td><td>ℝ</td></tr>
+        </table>
+      </div>
+    `
+  },
+  {
+    id: 5, group: "Diferenciálny počet", prednaska: "7",
+    title: "Monotónnosť a lokálne extrémy",
+    content: `
+      <div class="topic-badge">Prednáška 7</div>
+      <h2>Monotónnosť a lokálne extrémy</h2>
+      <div class="subtitle">Kde funkcia rastie, klesá, a kde má maximum/minimum?</div>
+
+      <div class="section">
+        <div class="section-title">Monotónnosť cez deriváciu</div>
+        <div class="thm">
+          <div class="thm-label">Veta o monotónnosti</div>
+          <p>Nech f je diferencovateľná na intervale I. Potom:</p>
+          <p>• f′(x) > 0 pre všetky x ∈ I → f je <strong>rastúca</strong> na I</p>
+          <p>• f′(x) < 0 pre všetky x ∈ I → f je <strong>klesajúca</strong> na I</p>
+          <p>• f′(x) = 0 pre všetky x ∈ I → f je <strong>konštantná</strong> na I</p>
+        </div>
+        <div class="steps">
+          <div class="step"><p><strong>Vypočítaj f′(x)</strong></p></div>
+          <div class="step"><p><strong>Nájdi nuly f′(x)</strong> — rovnica f′(x) = 0</p></div>
+          <div class="step"><p><strong>Rozdeľ ℝ</strong> nulami na intervaly</p></div>
+          <div class="step"><p><strong>Urči znamienko f′</strong> na každom intervale (dosad' testovací bod)</p></div>
+          <div class="step"><p><strong>Kladné</strong> = rastie, <strong>záporné</strong> = klesá</p></div>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad — f(x) = x³ − 3x</div>
+          <p>f′(x) = 3x² − 3 = 3(x²−1) = 3(x−1)(x+1)</p>
+          <p>Nuly: x = −1, x = 1</p>
+          <p>f′(−2) = 3(4−1) = 9 > 0 → rastie na (−∞, −1)</p>
+          <p>f′(0) = 3(0−1) = −3 < 0 → klesá na (−1, 1)</p>
+          <p>f′(2) = 3(4−1) = 9 > 0 → rastie na (1, +∞)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Lokálne extrémy</div>
+        <div class="def">
+          <div class="def-label">Stacionárny bod</div>
+          <p>Bod x₀, kde f′(x₀) = 0, sa nazýva <strong>stacionárny bod</strong>.</p>
+        </div>
+        <div class="thm">
+          <div class="thm-label">Podmienky pre lokálny extrém</div>
+          <p><strong>1. postačujúca podmienka (zmena znamienka f′):</strong></p>
+          <p>• f′ mení + → − pri x₀ → <strong>lokálne maximum</strong></p>
+          <p>• f′ mení − → + pri x₀ → <strong>lokálne minimum</strong></p>
+          <p>• f′ nemení znamienko → <strong>inflexný bod</strong> (nie extrém)</p>
+          <p><br><strong>2. postačujúca podmienka (druhá derivácia):</strong></p>
+          <p>Ak f′(x₀) = 0 a:</p>
+          <p>• f″(x₀) > 0 → lokálne <strong>minimum</strong></p>
+          <p>• f″(x₀) < 0 → lokálne <strong>maximum</strong></p>
+          <p>• f″(x₀) = 0 → nevieme rozhodnúť, treba 1. podmienku</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Pokračovanie — f(x) = x³ − 3x</div>
+          <p>V x = −1: f′ ide z + na − → <strong>lokálne maximum</strong>, f(−1) = −1+3 = 2</p>
+          <p>V x = 1: f′ ide z − na + → <strong>lokálne minimum</strong>, f(1) = 1−3 = −2</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 6, group: "Diferenciálny počet", prednaska: "8",
+    title: "Rolleho a Lagrangeova veta",
+    content: `
+      <div class="topic-badge">Prednáška 8</div>
+      <h2>Rolleho a Lagrangeova veta</h2>
+      <div class="subtitle">Dôležité vety o strednej hodnote</div>
+
+      <div class="section">
+        <div class="section-title">Rolleho veta</div>
+        <div class="thm">
+          <div class="thm-label">Rolleho veta</div>
+          <p>Nech f je diferencovateľná na [a, b] a <strong>f(a) = f(b)</strong>.</p>
+          <p>Potom existuje c ∈ (a, b) také, že <strong>f′(c) = 0</strong>.</p>
+        </div>
+        <p><strong>Fyzikálny zmysel:</strong> ak sa vrátis na to isté miesto kde si začal, niekde si musel zastaviť (mať nulové rýchlosť).</p>
+        <div class="example">
+          <div class="example-label">Príklad</div>
+          <p>f(x) = x² − x, interval [0, 1]</p>
+          <p>f(0) = 0, f(1) = 0 → podmienky Rolleho vety sú splnené</p>
+          <p>f′(x) = 2x − 1 = 0 → x = 1/2 ∈ (0, 1) ✓</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Lagrangeova veta (veta o strednej hodnote)</div>
+        <div class="thm">
+          <div class="thm-label">Lagrangeova veta</div>
+          <p>Nech f je diferencovateľná na [a, b].</p>
+          <p>Potom existuje c ∈ (a, b) také, že:</p>
+          <p style="text-align:center; margin:10px 0; font-size:16px;"><strong>f′(c) = [f(b) − f(a)] / (b − a)</strong></p>
+        </div>
+        <p><strong>Zmysel:</strong> existuje bod, kde okamžitá rýchlosť zmeny = priemerná rýchlosť zmeny na celom intervale.</p>
+        <p><strong>Geometricky:</strong> existuje bod, kde dotyčnica je rovnobežná so sečnicou cez [a, b].</p>
+        <div class="example">
+          <div class="example-label">Príklad</div>
+          <p>f(x) = x², a = 1, b = 3</p>
+          <p>[f(3) − f(1)] / (3−1) = (9−1)/2 = 4</p>
+          <p>f′(c) = 2c = 4 → c = 2 ∈ (1, 3) ✓</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 7, group: "Diferenciálny počet", prednaska: "9",
+    title: "Konvexnosť, konkávnosť, inflexné body",
+    content: `
+      <div class="topic-badge">Prednáška 9</div>
+      <h2>Konvexnosť, konkávnosť a inflexné body</h2>
+      <div class="subtitle">Tvar krivky — kde sa prehýba nahor alebo nadol?</div>
+
+      <div class="section">
+        <div class="section-title">Definície</div>
+        <div class="def">
+          <div class="def-label">Konvexná funkcia</div>
+          <p>Funkcia je <strong>konvexná</strong> (prehnutá <em>nahor</em>) ak smernica dotyčnice <em>rastie</em> — graf je „miska" ∪.</p>
+        </div>
+        <div class="def">
+          <div class="def-label">Konkávna funkcia</div>
+          <p>Funkcia je <strong>konkávna</strong> (prehnutá <em>nadol</em>) ak smernica dotyčnice <em>klesá</em> — graf je „kopec" ∩.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Konvexnosť cez druhú deriváciu</div>
+        <div class="thm">
+          <div class="thm-label">Veta</div>
+          <p>• f″(x) > 0 na I → f je <strong>konvexná</strong> na I (∪)</p>
+          <p>• f″(x) < 0 na I → f je <strong>konkávna</strong> na I (∩)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Inflexný bod</div>
+        <div class="def">
+          <div class="def-label">Inflexný bod</div>
+          <p><strong>Inflexný bod</strong> je bod x₀, kde sa funkcia mení z konvexnej na konkávnu alebo naopak.</p>
+          <p>Nutná podmienka: <strong>f″(x₀) = 0</strong></p>
+        </div>
+        <div class="warn">
+          <div class="warn-label">Pozor!</div>
+          <p>f″(x₀) = 0 samo o sebe nestačí — treba overiť, že f″ mení znamienko. Napr. f(x) = x⁴ má f″(0) = 0, ale 0 nie je inflexný bod.</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad — f(x) = x³</div>
+          <p>f′(x) = 3x², f″(x) = 6x</p>
+          <p>f″(x) = 0 → x = 0</p>
+          <p>Pre x < 0: f″ < 0 → konkávna; Pre x > 0: f″ > 0 → konvexná</p>
+          <p>→ x = 0 je inflexný bod (f mení konkávnosť)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Postup pre analýzu funkcie</div>
+        <div class="steps">
+          <div class="step"><p>Definičný obor D(f)</p></div>
+          <div class="step"><p>f′(x) = 0 → stacionárne body → monotónnosť</p></div>
+          <div class="step"><p>f″(x) = 0 → inflexné body → konvexnosť</p></div>
+          <div class="step"><p>Limity v krajných bodoch D(f) (asymptoty)</p></div>
+          <div class="step"><p>Graf</p></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 8, group: "Diferenciálny počet", prednaska: "10",
+    title: "L'Hospitalovo pravidlo",
+    content: `
+      <div class="topic-badge">Prednáška 10</div>
+      <h2>L'Hospitalovo pravidlo</h2>
+      <div class="subtitle">Výpočet neurčitých výrazov 0/0 a ∞/∞</div>
+
+      <div class="section">
+        <div class="section-title">Veta</div>
+        <div class="thm">
+          <div class="thm-label">L'Hospitalovo pravidlo</div>
+          <p>Ak lim f(x) = 0 a lim g(x) = 0 <em>(typ 0/0)</em>,<br>
+          alebo lim f(x) = ∞ a lim g(x) = ∞ <em>(typ ∞/∞)</em>,</p>
+          <p>a existuje limita podielov derivácií, potom:</p>
+          <p style="text-align:center; margin:10px 0; font-size:16px;"><strong>lim f(x)/g(x) = lim f′(x)/g′(x)</strong></p>
+        </div>
+        <div class="warn">
+          <div class="warn-label">Pozor — časté chyby</div>
+          <p>• Pravidlo platí len pre typy 0/0 a ∞/∞. Iné typy (0·∞ atď.) treba najprv upraviť na 0/0 alebo ∞/∞!</p>
+          <p>• Derivujeme <em>zvlášť čitateľa a menovateľa</em>, nie celý zlomok pravidlom pre podiel!</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Príklady</div>
+        <div class="example">
+          <div class="example-label">Typ 0/0</div>
+          <p><strong>lim(x→0) sin(x)/x</strong></p>
+          <p>Typ 0/0. Derivujeme: lim(x→0) cos(x)/1 = cos(0) = <strong>1</strong></p>
+          <p><br><strong>lim(x→0) (eˣ − 1)/x</strong></p>
+          <p>Typ 0/0. Derivujeme: lim(x→0) eˣ/1 = e⁰ = <strong>1</strong></p>
+          <p><br><strong>lim(x→1) (x³−1)/(x−1)</strong></p>
+          <p>Typ 0/0. Derivujeme: lim(x→1) 3x²/1 = 3·1 = <strong>3</strong></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Typ ∞/∞</div>
+          <p><strong>lim(x→∞) ln(x)/x</strong></p>
+          <p>Typ ∞/∞. Derivujeme: lim(x→∞) (1/x)/1 = lim(x→∞) 1/x = <strong>0</strong></p>
+          <p><br><strong>lim(x→∞) x²/eˣ</strong></p>
+          <p>Typ ∞/∞. Derivujeme 2x/eˣ — stále ∞/∞. Derivujeme znova: 2/eˣ → <strong>0</strong></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Typ 0·∞ → prevedieme na 0/0</div>
+          <p><strong>lim(x→0⁺) x·ln(x)</strong></p>
+          <p>Typ 0·∞. Prepíšeme: x·ln(x) = ln(x)/(1/x) — teraz typ ∞/∞</p>
+          <p>L'Hospital: lim (1/x)/(−1/x²) = lim (−x) = <strong>0</strong></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 9, group: "Rady", prednaska: "11",
+    title: "Postupnosti",
+    content: `
+      <div class="topic-badge">Prednáška 11</div>
+      <h2>Postupnosti</h2>
+      <div class="subtitle">Nekonečné zoznamy čísel a ich limity</div>
+
+      <div class="section">
+        <div class="section-title">Definícia</div>
+        <div class="def">
+          <div class="def-label">Definícia</div>
+          <p><strong>Nekonečná číselná postupnosť</strong> je zobrazenie f : ℕ₀ → ℝ.<br>
+          Značíme: a₀, a₁, a₂, ... alebo {aₙ}∞ₙ₌₀</p>
+        </div>
+        <p>Postupnosť je teda funkcia, ktorá každému <em>poradovému číslu n</em> priradí reálnu hodnotu aₙ.</p>
+        <div class="example">
+          <div class="example-label">Príklady postupností</div>
+          <p><strong>Aritmetická postupnosť:</strong> aₙ = c + n·d (prírastok d je konštantný)<br>
+          Napr. 2, 5, 8, 11, ... → aₙ = 2 + 3n</p>
+          <p><strong>Geometrická postupnosť:</strong> aₙ = c·qⁿ (kvocient q je konštantný)<br>
+          Napr. 1, 2, 4, 8, 16, ... → aₙ = 2ⁿ</p>
+          <p><strong>Rekurencia:</strong> aₙ₊₁ = g(aₙ) — ďalší člen závisí od predchádzajúceho</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Limita postupnosti</div>
+        <div class="def">
+          <div class="def-label">Konvergencia</div>
+          <p>Hovoríme, že postupnosť <strong>konverguje k L</strong>, ak aₙ → L pre n → ∞:<br>
+          <strong>lim(n→∞) aₙ = L</strong></p>
+          <p>Ak limita neexistuje alebo je ±∞, postupnosť <strong>diverguje</strong>.</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Dôležité limity postupností</div>
+          <p>• lim(n→∞) 1/n = <strong>0</strong></p>
+          <p>• lim(n→∞) qⁿ = <strong>0</strong>, ak |q| < 1</p>
+          <p>• lim(n→∞) qⁿ = <strong>∞</strong>, ak q > 1</p>
+          <p>• lim(n→∞) n^(1/n) = <strong>1</strong></p>
+          <p>• lim(n→∞) (1 + 1/n)ⁿ = <strong>e ≈ 2.718</strong></p>
+          <p>• lim(n→∞) (n! / nⁿ) = <strong>0</strong></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 10, group: "Rady", prednaska: "12",
+    title: "Nekonečné rady",
+    content: `
+      <div class="topic-badge">Prednáška 12</div>
+      <h2>Nekonečné rady</h2>
+      <div class="subtitle">Súčet nekonečne mnoho čísel</div>
+
+      <div class="section">
+        <div class="section-title">Definícia</div>
+        <div class="def">
+          <div class="def-label">Definícia</div>
+          <p><strong>Nekonečný číselný rad</strong> je výraz: a₀ + a₁ + a₂ + ... = Σ(n=0 to ∞) aₙ</p>
+          <p><strong>N-tý čiastočný súčet:</strong> Sₙ = a₀ + a₁ + ... + aₙ</p>
+          <p>Rad <strong>konverguje</strong> k S, ak Sₙ → S pre n → ∞.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Geometrický rad</div>
+        <div class="thm">
+          <div class="thm-label">Súčet geometrického radu</div>
+          <p>Rad Σ qⁿ (n=0 to ∞):</p>
+          <p>• <strong>Konverguje</strong> ak |q| < 1, a jeho súčet je: <strong>S = 1/(1−q)</strong></p>
+          <p>• <strong>Diverguje</strong> ak |q| ≥ 1</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad</div>
+          <p>Σ (1/2)ⁿ = 1 + 1/2 + 1/4 + 1/8 + ... = 1/(1 − 1/2) = 1/(1/2) = <strong>2</strong></p>
+          <p>Σ (1/3)ⁿ = 1/(1 − 1/3) = 1/(2/3) = <strong>3/2</strong></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Harmonický rad</div>
+        <p>Rad <strong>Σ 1/n</strong> (harmonický rad) — <em>diverguje!</em> Aj keď 1/n → 0, súčet ideo do nekonečna.</p>
+        <div class="warn">
+          <div class="warn-label">Dôležité!</div>
+          <p>aₙ → 0 je <em>nutná</em> podmienka konvergencie, ale <em>nestačí</em>! (Harmonický rad je protipríklad.)</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 11, group: "Rady", prednaska: "13–14",
+    title: "Kritériá konvergencie",
+    content: `
+      <div class="topic-badge">Prednáška 13 – 14</div>
+      <h2>Kritériá konvergencie radov</h2>
+      <div class="subtitle">Ako zistiť, či rad konverguje alebo diverguje?</div>
+
+      <div class="section">
+        <div class="section-title">1. Nutná podmienka konvergencie</div>
+        <div class="thm">
+          <div class="thm-label">Veta o nutnej podmienke</div>
+          <p>Ak rad Σaₙ konverguje, potom <strong>lim(n→∞) aₙ = 0</strong>.</p>
+          <p><em>Obráteně:</em> ak aₙ → 0, rad <strong>nemusí</strong> konvergovať (harmonický).</p>
+          <p><em>Protiklad:</em> ak aₙ ↛ 0, rad <strong>určite diverguje</strong>!</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Použitie</div>
+          <p>Σ cos(1/n): lim cos(1/n) = cos(0) = 1 ≠ 0 → rad <strong>diverguje</strong></p>
+          <p>Σ n/(n+1): lim n/(n+1) = 1 ≠ 0 → rad <strong>diverguje</strong></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">2. D'Alembertovo kritérium (podielové)</div>
+        <div class="thm">
+          <div class="thm-label">D'Alembertovo kritérium</div>
+          <p>Nech aₙ > 0 a existuje limita: <strong>L = lim(n→∞) aₙ₊₁/aₙ</strong></p>
+          <p>• L < 1 → rad <strong>konverguje</strong></p>
+          <p>• L > 1 → rad <strong>diverguje</strong></p>
+          <p>• L = 1 → <strong>nevieme rozhodnúť</strong> (treba iné kritérium)</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklady</div>
+          <p><strong>Σ 1/n! :</strong> aₙ = 1/n!, aₙ₊₁/aₙ = n!/(n+1)! = 1/(n+1) → 0 < 1 → <strong>konverguje</strong></p>
+          <p><strong>Σ n!/nⁿ :</strong> aₙ₊₁/aₙ = [(n+1)!/(n+1)^(n+1)] · [nⁿ/n!] = (n/(n+1))ⁿ → 1/e < 1 → <strong>konverguje</strong></p>
+          <p><strong>Σ 2ⁿ/n :</strong> aₙ₊₁/aₙ = 2ⁿ⁺¹/(n+1) · n/2ⁿ = 2n/(n+1) → 2 > 1 → <strong>diverguje</strong></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">3. Cauchyho kritérium (odmocninové)</div>
+        <div class="thm">
+          <div class="thm-label">Cauchyho kritérium</div>
+          <p>Nech aₙ ≥ 0 a existuje limita: <strong>L = lim(n→∞) ⁿ√aₙ</strong></p>
+          <p>• L < 1 → rad <strong>konverguje</strong></p>
+          <p>• L > 1 → rad <strong>diverguje</strong></p>
+          <p>• L = 1 → <strong>nevieme rozhodnúť</strong></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad</div>
+          <p><strong>Σ (1/3)ⁿ :</strong> ⁿ√(1/3)ⁿ = 1/3 < 1 → <strong>konverguje</strong></p>
+          <p><strong>Σ (n/(n+1))ⁿ² :</strong> ⁿ√aₙ = (n/(n+1))ⁿ = (1 − 1/(n+1))ⁿ → 1/e < 1 → <strong>konverguje</strong></p>
+        </div>
+        <div class="warn">
+          <div class="warn-label">Kedy použiť ktoré?</div>
+          <p>D'Alembert: keď máš <strong>faktoriály alebo exponenciálu</strong> (n!, aⁿ).<br>
+          Cauchy: keď máš <strong>mocninu n-tou</strong> (aₙ)ⁿ.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 12, group: "Integrálny počet", prednaska: "16",
+    title: "Neurčitý integrál",
+    content: `
+      <div class="topic-badge">Prednáška 16</div>
+      <h2>Neurčitý integrál</h2>
+      <div class="subtitle">Inverzná operácia k derivovaniu</div>
+
+      <div class="section">
+        <div class="section-title">Primitívna funkcia a integrál</div>
+        <div class="def">
+          <div class="def-label">Primitívna funkcia</div>
+          <p>Funkcia F je <strong>primitívna funkcia</strong> k funkcii f na intervale I, ak F′(x) = f(x) pre všetky x ∈ I.</p>
+        </div>
+        <div class="def">
+          <div class="def-label">Neurčitý integrál</div>
+          <p><strong>∫ f(x) dx = F(x) + C</strong></p>
+          <p>kde C ∈ ℝ je ľubovoľná konštanta. Integral má nekonečne veľa riešení (líšia sa len konštantou C).</p>
+        </div>
+        <div class="thm">
+          <div class="thm-label">Linearita integrálu</div>
+          <p>• ∫ [f(x) + g(x)] dx = ∫ f(x) dx + ∫ g(x) dx</p>
+          <p>• ∫ c·f(x) dx = c · ∫ f(x) dx</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tabuľka základných integrálov</div>
+        <table class="ftable">
+          <tr><th>Integrand f(x)</th><th>Integrál ∫ f(x) dx</th></tr>
+          <tr><td>c (konštanta)</td><td>cx + C</td></tr>
+          <tr><td>xⁿ (n ≠ −1)</td><td>xⁿ⁺¹/(n+1) + C</td></tr>
+          <tr><td>1/x</td><td>ln|x| + C</td></tr>
+          <tr><td>eˣ</td><td>eˣ + C</td></tr>
+          <tr><td>aˣ</td><td>aˣ/ln(a) + C</td></tr>
+          <tr><td>sin(x)</td><td>−cos(x) + C</td></tr>
+          <tr><td>cos(x)</td><td>sin(x) + C</td></tr>
+          <tr><td>1/cos²(x)</td><td>tan(x) + C</td></tr>
+          <tr><td>1/sin²(x)</td><td>−cot(x) + C</td></tr>
+          <tr><td>1/√(1−x²)</td><td>arcsin(x) + C</td></tr>
+          <tr><td>1/(1+x²)</td><td>arctan(x) + C</td></tr>
+        </table>
+        <div class="example">
+          <div class="example-label">Príklady priamej integrácie</div>
+          <p>∫ 3x² dx = 3 · x³/3 + C = x³ + C</p>
+          <p>∫ (2x + 5) dx = x² + 5x + C</p>
+          <p>∫ (x³ − 2x + 1) dx = x⁴/4 − x² + x + C</p>
+          <p>∫ (eˣ + 1/x) dx = eˣ + ln|x| + C</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 13, group: "Integrálny počet", prednaska: "17",
+    title: "Metóda per partes",
+    content: `
+      <div class="topic-badge">Prednáška 17</div>
+      <h2>Integrácia per partes</h2>
+      <div class="subtitle">Pre integrály z súčinov funkcií rôznych typov</div>
+
+      <div class="section">
+        <div class="section-title">Vzorec</div>
+        <div class="thm">
+          <div class="thm-label">Per partes (integrácia po častiach)</div>
+          <p style="text-align:center; font-size:17px; margin:10px 0;"><strong>∫ u · v′ dx = u·v − ∫ u′ · v dx</strong></p>
+          <p>alebo ekvivalentne: <strong>∫ u dv = u·v − ∫ v du</strong></p>
+        </div>
+        <p>Odvodenie: z pravidla pre deriváciu súčinu (f·g)′ = f′g + fg′ → ∫ fg′ dx = fg − ∫ f′g dx</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ako vybrať u a v′?</div>
+        <div class="def">
+          <div class="def-label">Pravidlo LIATE</div>
+          <p>Zvol u z kategórie vyššie v tomto poradí:</p>
+          <p><strong>L</strong>ogaritmické (ln x, log x)<br>
+          <strong>I</strong>nverzné goniometrické (arcsin, arctan...)<br>
+          <strong>A</strong>lgebraické (xⁿ, polynómy)<br>
+          <strong>T</strong>rigonometrické (sin, cos)<br>
+          <strong>E</strong>xponenciálne (eˣ, aˣ)</p>
+          <p>Čo zostane = v′</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklady</div>
+          <p><strong>∫ x·eˣ dx</strong><br>
+          u = x, v′ = eˣ → u′ = 1, v = eˣ<br>
+          = x·eˣ − ∫ 1·eˣ dx = x·eˣ − eˣ + C = eˣ(x−1) + C</p>
+          <p><strong>∫ x·cos(x) dx</strong><br>
+          u = x, v′ = cos(x) → u′ = 1, v = sin(x)<br>
+          = x·sin(x) − ∫ sin(x) dx = x·sin(x) + cos(x) + C</p>
+          <p><strong>∫ ln(x) dx</strong><br>
+          u = ln(x), v′ = 1 → u′ = 1/x, v = x<br>
+          = x·ln(x) − ∫ x·(1/x) dx = x·ln(x) − x + C</p>
+          <p><strong>∫ x²·eˣ dx</strong> (per partes 2×)<br>
+          1. krok: u=x², v′=eˣ → x²·eˣ − ∫ 2x·eˣ dx<br>
+          2. krok: ∫ 2x·eˣ dx = 2(x·eˣ − eˣ)<br>
+          Výsledok: x²·eˣ − 2x·eˣ + 2eˣ + C = eˣ(x²−2x+2) + C</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 14, group: "Integrálny počet", prednaska: "18",
+    title: "Substitučná metóda",
+    content: `
+      <div class="topic-badge">Prednáška 18</div>
+      <h2>Substitučná metóda</h2>
+      <div class="subtitle">Pre integrály zložených funkcií</div>
+
+      <div class="section">
+        <div class="section-title">Vzorec</div>
+        <div class="thm">
+          <div class="thm-label">Substitučná metóda</div>
+          <p>Ak φ(x) = y, potom:</p>
+          <p style="text-align:center; font-size:16px; margin:10px 0;"><strong>∫ f(φ(x)) · φ′(x) dx = ∫ f(y) dy = F(y) + C = F(φ(x)) + C</strong></p>
+          <p>Odvodenie: z reťazového pravidla pre deriváciu [F(φ(x))]′ = F′(φ(x))·φ′(x) = f(φ(x))·φ′(x)</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Postup</div>
+        <div class="steps">
+          <div class="step"><p>Identifikuj vnútornú funkciu φ(x) a polož <strong>y = φ(x)</strong></p></div>
+          <div class="step"><p>Vypočítaj <strong>dy = φ′(x) dx</strong> → odtiaľ vyjadri dx</p></div>
+          <div class="step"><p>Nahraď v integráli — dostaneš integrál len v y</p></div>
+          <div class="step"><p>Vypočítaj integrál v y</p></div>
+          <div class="step"><p><strong>Späť-substitúcia:</strong> nahraď y späť za φ(x)</p></div>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklady</div>
+          <p><strong>∫ 2x·(x²+1)⁵ dx</strong><br>
+          y = x²+1, dy = 2x dx → ∫ y⁵ dy = y⁶/6 + C = (x²+1)⁶/6 + C</p>
+          <p><strong>∫ cos(x)·sin²(x) dx</strong><br>
+          y = sin(x), dy = cos(x) dx → ∫ y² dy = y³/3 + C = sin³(x)/3 + C</p>
+          <p><strong>∫ eˣ/(1+eˣ) dx</strong><br>
+          y = 1+eˣ, dy = eˣ dx → ∫ 1/y dy = ln|y| + C = ln(1+eˣ) + C</p>
+          <p><strong>∫ tan(x) dx = ∫ sin(x)/cos(x) dx</strong><br>
+          y = cos(x), dy = −sin(x) dx → ∫ −1/y dy = −ln|y| + C = −ln|cos(x)| + C</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 15, group: "Integrálny počet", prednaska: "19",
+    title: "Lineárna substitúcia",
+    content: `
+      <div class="topic-badge">Prednáška 19</div>
+      <h2>Lineárna substitúcia</h2>
+      <div class="subtitle">Najčastejšia substitúcia — pre lineárne vnútorné funkcie</div>
+
+      <div class="section">
+        <div class="section-title">Vzorec</div>
+        <div class="thm">
+          <div class="thm-label">Lineárna substitúcia</div>
+          <p>Substitúcia y = ax + b, dy = a·dx platí pre:</p>
+          <p style="text-align:center; font-size:16px; margin:10px 0;"><strong>∫ f(ax+b) dx = (1/a) · F(ax+b) + C</strong></p>
+          <p>kde F je primitívna funkcia k f.</p>
+        </div>
+        <p>Jednoducho: integrujeme „normálne" a výsledok <em>vydelíme vnútornou deriváciou</em>.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Príklady</div>
+        <div class="example">
+          <div class="example-label">Lineárna substitúcia v praxi</div>
+          <p><strong>∫ e^(3x) dx</strong><br>
+          a = 3 → ∫ eˣ dx = eˣ, takže výsledok = e^(3x)/3 + C</p>
+          <p><strong>∫ sin(2x+1) dx</strong><br>
+          a = 2 → ∫ sin(x) dx = −cos(x), takže výsledok = −cos(2x+1)/2 + C</p>
+          <p><strong>∫ (4x−3)⁷ dx</strong><br>
+          a = 4 → ∫ x⁷ dx = x⁸/8, takže výsledok = (4x−3)⁸/(8·4) + C = (4x−3)⁸/32 + C</p>
+          <p><strong>∫ 1/(5x+2) dx</strong><br>
+          a = 5 → ∫ 1/x dx = ln|x|, takže výsledok = ln|5x+2|/5 + C</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 16, group: "Integrálny počet", prednaska: "20",
+    title: "Integrovanie racionálnych funkcií",
+    content: `
+      <div class="topic-badge">Prednáška 20</div>
+      <h2>Integrovanie racionálnych funkcií</h2>
+      <div class="subtitle">Rozklad na elementárne zlomky</div>
+
+      <div class="section">
+        <div class="section-title">Stratégia</div>
+        <div class="steps">
+          <div class="step"><p>Ak stupeň čitateľa ≥ menovateľ → <strong>polynomické delenie</strong></p></div>
+          <div class="step"><p><strong>Rozložiť menovateľ</strong> na lineárne a kvadratické faktory nad ℝ</p></div>
+          <div class="step"><p><strong>Rozklad na elementárne zlomky</strong> podľa pravidiel</p></div>
+          <div class="step"><p>Integrovať každý zlomok zvlášť</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Pravidlá rozkladu</div>
+        <div class="thm">
+          <div class="thm-label">Typy elementárnych zlomkov</div>
+          <p>Pre jednoduchý lineárny koreň (x−a): <strong>A/(x−a)</strong></p>
+          <p>Pre k-násobný koreň (x−a)ᵏ: <strong>A₁/(x−a) + A₂/(x−a)² + ... + Aₖ/(x−a)ᵏ</strong></p>
+          <p>Pre kvadratický koreň (x²+px+q): <strong>(Ax+B)/(x²+px+q)</strong></p>
+        </div>
+
+        <div class="example">
+          <div class="example-label">Príklad — jednoduchý rozklad</div>
+          <p><strong>∫ 1/(x²−1) dx = ∫ 1/[(x−1)(x+1)] dx</strong></p>
+          <p>Rozklad: 1/[(x−1)(x+1)] = A/(x−1) + B/(x+1)</p>
+          <p>1 = A(x+1) + B(x−1)</p>
+          <p>x=1: 1 = 2A → A = 1/2</p>
+          <p>x=−1: 1 = −2B → B = −1/2</p>
+          <p>∫ [(1/2)/(x−1) − (1/2)/(x+1)] dx = (1/2)ln|x−1| − (1/2)ln|x+1| + C = (1/2)ln|(x−1)/(x+1)| + C</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad — kvadratický faktor</div>
+          <p><strong>∫ 1/(x²+1) dx = arctan(x) + C</strong></p>
+          <p><strong>∫ 1/(x²+a²) dx = (1/a)·arctan(x/a) + C</strong></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 17, group: "Integrálny počet", prednaska: "21",
+    title: "Určitý integrál",
+    content: `
+      <div class="topic-badge">Prednáška 21</div>
+      <h2>Určitý integrál</h2>
+      <div class="subtitle">Obsah plochy pod grafom — Newton-Leibnitzov vzorec</div>
+
+      <div class="section">
+        <div class="section-title">Motivácia</div>
+        <p>Určitý integrál počíta <em>obsah plochy</em> ohraničenej grafom funkcie f, osou x a zvislými priamkami x = a a x = b.</p>
+        <p>Myšlienka: rozdelíme interval [a,b] na n malých úsekov, na každom plochu odhadneme obdĺžnikom a v limite dostaneme presnú hodnotu.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Newton-Leibnitzov vzorec</div>
+        <div class="thm">
+          <div class="thm-label">Newton-Leibnitzov vzorec</div>
+          <p>Nech F je primitívna funkcia k f na [a, b]. Potom:</p>
+          <p style="text-align:center; font-size:18px; margin:12px 0;"><strong>∫[a,b] f(x) dx = F(b) − F(a) = [F(x)]_a^b</strong></p>
+        </div>
+        <div class="warn">
+          <div class="warn-label">Vlastnosti určitého integrálu</div>
+          <p>• ∫[a,a] f dx = 0</p>
+          <p>• ∫[a,b] f dx = −∫[b,a] f dx</p>
+          <p>• ∫[a,b] f dx + ∫[b,c] f dx = ∫[a,c] f dx</p>
+          <p>• ∫[a,b] [f ± g] dx = ∫[a,b] f dx ± ∫[a,b] g dx</p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklady výpočtu</div>
+          <p><strong>∫[0,2] x² dx</strong><br>
+          F(x) = x³/3<br>
+          = [x³/3]₀² = 8/3 − 0 = <strong>8/3</strong></p>
+          <p><strong>∫[0,π] sin(x) dx</strong><br>
+          F(x) = −cos(x)<br>
+          = [−cos(x)]₀^π = −cos(π) − (−cos(0)) = 1 + 1 = <strong>2</strong></p>
+          <p><strong>∫[1,e] 1/x dx</strong><br>
+          F(x) = ln(x)<br>
+          = [ln(x)]₁^e = ln(e) − ln(1) = 1 − 0 = <strong>1</strong></p>
+          <p><strong>∫[0,1] eˣ dx</strong><br>
+          = [eˣ]₀¹ = e − 1 ≈ <strong>1.718</strong></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 18, group: "Integrálny počet", prednaska: "22",
+    title: "Metódy v určitom integráli",
+    content: `
+      <div class="topic-badge">Prednáška 22</div>
+      <h2>Integračné metódy v určitom integráli</h2>
+      <div class="subtitle">Per partes a substitúcia s medznými hodnotami</div>
+
+      <div class="section">
+        <div class="section-title">Per partes v určitom integráli</div>
+        <div class="thm">
+          <div class="thm-label">Vzorec</div>
+          <p style="text-align:center; font-size:16px; margin:10px 0;"><strong>∫[a,b] u·v′ dx = [u·v]_a^b − ∫[a,b] u′·v dx</strong></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad</div>
+          <p><strong>∫[0,1] x·eˣ dx</strong><br>
+          u = x, v′ = eˣ → u′ = 1, v = eˣ<br>
+          = [x·eˣ]₀¹ − ∫[0,1] eˣ dx<br>
+          = (1·e − 0) − [eˣ]₀¹<br>
+          = e − (e − 1) = <strong>1</strong></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Substitúcia v určitom integráli</div>
+        <div class="thm">
+          <div class="thm-label">Kľúč: prepočítaj aj medze!</div>
+          <p>Ak zavádzaš substitúciu y = φ(x), prepočítaj medze:<br>
+          <strong>dolná:</strong> y = φ(a) &nbsp;&nbsp; <strong>horná:</strong> y = φ(b)</p>
+          <p style="text-align:center; margin:10px 0;"><strong>∫[a,b] f(φ(x))·φ′(x) dx = ∫[φ(a),φ(b)] f(y) dy</strong></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad</div>
+          <p><strong>∫[0,1] 2x·(x²+1)³ dx</strong><br>
+          y = x²+1, dy = 2x dx<br>
+          Medze: x=0 → y=1; x=1 → y=2<br>
+          = ∫[1,2] y³ dy = [y⁴/4]₁² = 16/4 − 1/4 = <strong>15/4</strong></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 19, group: "Integrálny počet", prednaska: "23",
+    title: "Obsah oblasti",
+    content: `
+      <div class="topic-badge">Prednáška 23</div>
+      <h2>Obsah oblasti</h2>
+      <div class="subtitle">Aplikácia určitého integrálu — plocha medzi krivkami</div>
+
+      <div class="section">
+        <div class="section-title">Vzorec pre obsah oblasti</div>
+        <div class="thm">
+          <div class="thm-label">Obsah oblasti medzi dvoma krivkami</div>
+          <p>Nech f(x) ≤ g(x) na [a, b]. Obsah oblasti ohraničenej grafmi f a g je:</p>
+          <p style="text-align:center; font-size:17px; margin:12px 0;"><strong>p(A) = ∫[a,b] [g(x) − f(x)] dx</strong></p>
+        </div>
+        <div class="warn">
+          <div class="warn-label">Dôležité — záporné plochy</div>
+          <p>Ak funkcia leží pod osou x, určitý integrál dáva záporné číslo. Pre <em>obsah</em> (vždy kladný) treba integrovať absolútnu hodnotu: <strong>∫ |f(x)| dx</strong></p>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklady</div>
+          <p><strong>Obsah pod parabolou:</strong> plocha ohraničená y = x² a y = 0 na [0, 2]<br>
+          p = ∫[0,2] (x² − 0) dx = [x³/3]₀² = 8/3</p>
+          <p><strong>Medzi dvoma parabolami:</strong> plocha medzi y = x a y = x² na [0, 1]<br>
+          Na [0,1]: x ≥ x², takže g=x, f=x²<br>
+          p = ∫[0,1] (x − x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = <strong>1/6</strong></p>
+          <p><strong>Postup — nájsť priesečníky:</strong> x = x² → x²−x=0 → x(x−1)=0 → x=0, x=1</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Obsah pod grafom s funkciou pod nulou</div>
+        <div class="steps">
+          <div class="step"><p>Nájdi nuly funkcie f(x) na intervale</p></div>
+          <div class="step"><p>Na každom podintervale urči znamienko f</p></div>
+          <div class="step"><p>Obsah = súčet absolútnych hodnôt integrálov na každom podintervale</p></div>
+        </div>
+        <div class="example">
+          <div class="example-label">Príklad — funkcia mení znamienko</div>
+          <p>Obsah ohraničený f(x) = sin(x) a x-osou na [0, 2π]:<br>
+          Na [0,π]: sin ≥ 0, ∫ sin dx = 2<br>
+          Na [π,2π]: sin ≤ 0, |∫ sin dx| = |−2| = 2<br>
+          Celkový obsah = 2 + 2 = <strong>4</strong></p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 20, group: "Integrálny počet", prednaska: "Prehľad",
+    title: "Rýchly prehľad — Skúška",
+    content: `
+      <div class="topic-badge">Všetky témy</div>
+      <h2>Rýchly prehľad pre skúšku</h2>
+      <div class="subtitle">Najdôležitejšie vzorce na jednom mieste</div>
+
+      <div class="section">
+        <div class="section-title">Diferenciálny počet — kľúčové veci</div>
+        <table class="ftable">
+          <tr><th>Téma</th><th>Kľúčový vzorec / princíp</th></tr>
+          <tr><td>Derivácia def.</td><td>f′(x) = lim(h→0) [f(x+h)−f(x)]/h</td></tr>
+          <tr><td>Súčin</td><td>(fg)′ = f′g + fg′</td></tr>
+          <tr><td>Podiel</td><td>(f/g)′ = (f′g − fg′)/g²</td></tr>
+          <tr><td>Zložená</td><td>(f(g(x)))′ = f′(g(x))·g′(x)</td></tr>
+          <tr><td>Monotónnosť</td><td>f′ > 0 → rastie; f′ < 0 → klesá</td></tr>
+          <tr><td>Extrém</td><td>f′ = 0 a zmena znamienka f′</td></tr>
+          <tr><td>Konvexnosť</td><td>f″ > 0 → ∪; f″ < 0 → ∩</td></tr>
+          <tr><td>L'Hospital</td><td>lim f/g = lim f′/g′ (pre 0/0 alebo ∞/∞)</td></tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Rady — kľúčové veci</div>
+        <table class="ftable">
+          <tr><th>Téma</th><th>Kľúčový vzorec / princíp</th></tr>
+          <tr><td>Geom. rad</td><td>Σqⁿ = 1/(1−q) pre |q| < 1</td></tr>
+          <tr><td>Nutná podmienka</td><td>lim aₙ ≠ 0 → diverguje</td></tr>
+          <tr><td>D'Alembert</td><td>L = lim |aₙ₊₁/aₙ|; L<1 konv., L>1 div.</td></tr>
+          <tr><td>Cauchy</td><td>L = lim ⁿ√|aₙ|; L<1 konv., L>1 div.</td></tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Integrálny počet — kľúčové veci</div>
+        <table class="ftable">
+          <tr><th>Téma</th><th>Kľúčový vzorec</th></tr>
+          <tr><td>Newton-Leibnitz</td><td>∫[a,b] f dx = F(b) − F(a)</td></tr>
+          <tr><td>Per partes</td><td>∫ u v′ dx = uv − ∫ u′v dx</td></tr>
+          <tr><td>Substitúcia</td><td>∫ f(φ(x))φ′(x) dx = ∫ f(y) dy</td></tr>
+          <tr><td>Lin. subst.</td><td>∫ f(ax+b) dx = F(ax+b)/a + C</td></tr>
+          <tr><td>Obsah oblasti</td><td>∫[a,b] |g(x)−f(x)| dx</td></tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Najčastejšie integrály (nauč naspamäť!)</div>
+        <div class="example">
+          <div class="example-label">Must-know integrály</div>
+          <p>∫ xⁿ dx = xⁿ⁺¹/(n+1) + C &nbsp; (n ≠ −1)</p>
+          <p>∫ 1/x dx = ln|x| + C</p>
+          <p>∫ eˣ dx = eˣ + C</p>
+          <p>∫ sin x dx = −cos x + C</p>
+          <p>∫ cos x dx = sin x + C</p>
+          <p>∫ 1/(x²+1) dx = arctan x + C</p>
+          <p>∫ 1/√(1−x²) dx = arcsin x + C</p>
+        </div>
+      </div>
+    `
+  }
+];
+
+let done = new Set(JSON.parse(localStorage.getItem('matika_done') || '[]'));
+
+function saveDone() {
+  localStorage.setItem('matika_done', JSON.stringify([...done]));
+}
+
+function updateProgress() {
+  const pct = Math.round(done.size / topics.length * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${done.size} / ${topics.length} tém hotových`;
+  const dc = document.getElementById('done-count');
+  if (dc) dc.textContent = done.size;
+}
+
+function buildNav(filter = '') {
+  const nav = document.getElementById('nav');
+  const groups = [...new Set(topics.map(t => t.group))];
+  nav.innerHTML = '';
+  groups.forEach(g => {
+    const items = topics.filter(t => t.group === g && (
+      !filter || t.title.toLowerCase().includes(filter.toLowerCase())
+    ));
+    if (!items.length) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'nav-group';
+    wrap.innerHTML = `<div class="nav-group-label">${g}</div>`;
+    items.forEach(t => {
+      const el = document.createElement('div');
+      el.className = 'nav-item' + (done.has(t.id) ? ' done' : '');
+      el.dataset.id = t.id;
+      el.innerHTML = `<span class="nav-num">${t.id}</span> ${t.title}`;
+      el.onclick = () => showTopic(t.id);
+      wrap.appendChild(el);
+    });
+    nav.appendChild(wrap);
+  });
+}
+
+let currentId = null;
+
+function showTopic(id) {
+  currentId = id;
+  const t = topics.find(x => x.id === id);
+  if (!t) return;
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', parseInt(el.dataset.id) === id);
+  });
+  document.getElementById('welcome').style.display = 'none';
+  const tc = document.getElementById('topic-content');
+  tc.style.display = 'block';
+  const isDone = done.has(id);
+  tc.innerHTML = `
+    <div class="topic-header">
+      ${t.content}
+    </div>
+    <div style="margin-top:24px; display:flex; gap:12px; align-items:center;">
+      <button class="mark-done-btn ${isDone ? 'done' : ''}" onclick="toggleDone(${id})">
+        ${isDone ? '✓ Naučené' : '○ Označiť ako naučené'}
+      </button>
+      ${id < topics.length ? `<button class="mark-done-btn" onclick="showTopic(${id+1})" style="border-color:var(--accent);color:var(--accent);">Ďalšia téma →</button>` : ''}
+    </div>
+  `;
+  document.getElementById('main').scrollTo(0, 0);
+}
+
+function toggleDone(id) {
+  if (done.has(id)) done.delete(id);
+  else done.add(id);
+  saveDone();
+  updateProgress();
+  buildNav(document.getElementById('search').value);
+  showTopic(id);
+}
+
+function filterNav(val) {
+  buildNav(val);
+}
+
+buildNav();
+updateProgress();
+</script>
+</body>
+</html>
